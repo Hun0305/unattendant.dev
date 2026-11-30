@@ -43,7 +43,7 @@
       document.querySelectorAll("[data-status-idle]").forEach(function (el) {
         var until = el.getAttribute("data-keep-until");
         if (stale) { el.textContent = el.getAttribute("data-stale") || t("stale"); }
-        else if (alert && until) { el.hidden = true; /* 띠: "운영 준비 중" 대신 Huninn이 멈췄다는 말을 띄운다 */ }
+        else if (alert && until) { el.hidden = true; /* 띠: "운영 중" 대신 Huninn이 멈췄다는 말을 띄운다 */ }
         else if (until && s[until] == null) { /* 그 값이 아직 없다(무인 운영 전): 안내를 그대로 둔다 */ }
         else { el.hidden = true; }
       });
@@ -55,7 +55,7 @@
       });
     })
     .catch(function () {
-      /* status.json이 아직 없다: 운영 준비 중 그대로. 통계 탭은 "불러오는 중"을 실패 안내로 바꾼다
+      /* status.json이 아직 없다: "운영 중" 그대로. 통계 탭은 "불러오는 중"을 실패 안내로 바꾼다
          (실패 문구를 HTML에 미리 두면 검색엔진이 오류 페이지(Soft 404)로 볼 수 있다) */
       document.querySelectorAll("[data-fail]").forEach(function (el) { el.textContent = el.getAttribute("data-fail"); });
     });
